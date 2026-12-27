@@ -1,0 +1,134 @@
+[workspace]
+members = [
+    "crates/relay-domain",
+    "crates/relay-variables",
+    "crates/relay-http",
+    "crates/relay-workspace",
+    "crates/relay-storage",
+    "crates/relay-secrets",
+    "crates/relay-importers",
+    "crates/relay-exporters",
+    "crates/relay-core",
+    "crates/relay-theme",
+    "crates/relay-ui",
+    "apps/desktop",
+]
+# Vendored GPUI stack (see vendor/README.md). Each keeps its own manifest.
+exclude = [
+    "vendor/gpui-kit",
+    "vendor/gpui-pre",
+    "vendor/gpui-pre-wgpu",
+    "vendor/gpui-pre-apple",
+    "vendor/gpui-pre-linux",
+    "vendor/gpui-pre-macos",
+    "vendor/gpui-pre-windows",
+    "vendor/zed-xim",
+    "vendor/xim-ctext",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.95"
+
+[workspace.dependencies]
+# Internal crates
+relay-domain = { path = "crates/relay-domain" }
+relay-variables = { path = "crates/relay-variables" }
+relay-http = { path = "crates/relay-http" }
+relay-workspace = { path = "crates/relay-workspace" }
+relay-storage = { path = "crates/relay-storage" }
+relay-secrets = { path = "crates/relay-secrets" }
+relay-importers = { path = "crates/relay-importers" }
+relay-exporters = { path = "crates/relay-exporters" }
+relay-core = { path = "crates/relay-core" }
+relay-theme = { path = "crates/relay-theme" }
+relay-ui = { path = "crates/relay-ui" }
+
+# UI stack: the exact GPUI snapshot gpui-base was built against.
+gpui = { package = "gpui-pre", version = "=0.3.14", features = ["render-to-image"] }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.14", features = ["font-kit", "x11", "wayland", "runtime_shaders"] }
+gpui-base = { path = "vendor/gpui-kit/crates/base" }
+
+# Async / network
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "io-util", "net"] }
+tokio-util = "0.7"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls-native-roots",
+    "http2",
+    "charset",
+    "gzip",
+    "brotli",
+    "deflate",
+    "zstd",
+    "cookies",
+    "stream",
+    "multipart",
+    "socks",
+] }
+bytes = "1"
+url = "2"
+percent-encoding = "2"
+base64 = "0.22"
+
+# Data
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+serde_yaml = "0.9"
+toml = "0.8"
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+keyring = { version = "3", features = ["windows-native", "apple-native", "linux-native"] }
+jiff = "1.0"
+fastrand = "2"
+dirs = "5"
+
+# Infra
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+notify = "7"
+async-channel = "2"
+smallvec = "1"
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "warn"
+
+[patch.crates-io]
+# Patched copies carried over from helda/herdr (Apache-2.0); vendor/PATCHES.md
+# lists every patch. gpui-base needs `Window::yield_focus` (G6) and the
+# platform crates must implement the patched `PlatformAtlas`.
+gpui-pre = { path = "vendor/gpui-pre" }
+gpui-pre-wgpu = { path = "vendor/gpui-pre-wgpu" }
+gpui-pre-apple = { path = "vendor/gpui-pre-apple" }
+gpui-pre-macos = { path = "vendor/gpui-pre-macos" }
+gpui-pre-linux = { path = "vendor/gpui-pre-linux" }
+gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
+zed-xim = { path = "vendor/zed-xim" }
+xim-ctext = { path = "vendor/xim-ctext" }
+
+# Full debug info makes target/ tens of GB; backtraces keep file and line.
+[profile.dev]
+debug = "line-tables-only"
+
+# GPUI and text shaping are unusable unoptimized.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = "symbols"
+panic = "abort"

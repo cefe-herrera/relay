@@ -1,0 +1,37 @@
+[package]
+name = "relay-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+relay-domain.workspace = true
+relay-variables.workspace = true
+relay-http.workspace = true
+relay-workspace.workspace = true
+relay-storage.workspace = true
+relay-secrets.workspace = true
+relay-importers.workspace = true
+relay-exporters.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+jiff.workspace = true
+async-channel.workspace = true
+dirs.workspace = true
+base64.workspace = true
+url.workspace = true
+bytes.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+relay-secrets.workspace = true
+
+[lints]
+workspace = true

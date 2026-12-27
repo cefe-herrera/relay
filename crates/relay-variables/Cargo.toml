@@ -1,0 +1,16 @@
+[package]
+name = "relay-variables"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+relay-domain.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+fastrand.workspace = true
+jiff.workspace = true
+
+[lints]
+workspace = true

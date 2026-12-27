@@ -1,0 +1,4 @@
+# The toolchain the vendored GPUI snapshot is verified against.
+[toolchain]
+channel = "1.95.0"
+components = ["rustfmt", "clippy"]
