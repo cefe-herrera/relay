@@ -76,7 +76,16 @@ Dark and light themes are built in. Custom themes are TOML files you drop in a f
 
 ## Install
 
-There are no prebuilt downloads yet. Build Relay from source:
+### Windows installer
+
+Download `relay-setup-<version>.exe` from the [releases page](https://github.com/cefe-herrera/relay/releases) and run it.
+
+- It installs for the current user only and does not ask for administrator rights.
+- It adds a Start menu entry. A desktop shortcut and adding `relay` to your `PATH` are optional.
+- The installer is not code-signed yet, so Windows SmartScreen may warn before running it. Choose **More info**, then **Run anyway**.
+- Uninstall from **Settings → Apps**. Your workspaces, history, settings and stored secrets are left in place.
+
+### Build from source
 
 **You need**
 
@@ -89,7 +98,7 @@ There are no prebuilt downloads yet. Build Relay from source:
 **Build**
 
 ```sh
-git clone <this repository>
+git clone https://github.com/cefe-herrera/relay.git
 cd relay
 cargo build --release -p relay-desktop
 ```
@@ -240,7 +249,8 @@ One thing to know: if you type a token directly into a request's Auth tab, it is
 | HAR and Bruno import, Postman export | Not available. |
 | HTML preview | HTML is shown as highlighted text. |
 | Mock servers, extensions | Not available. |
-| Installers and automatic updates | You build the executable yourself. |
+| Code signing and automatic updates | The Windows installer is unsigned, and Relay does not update itself. |
+| Linux and macOS packages | Build from source. |
 | Linux and macOS | Expected to build; untested. |
 
 The [roadmap](docs/roadmap/roadmap.md) has more detail.
@@ -268,6 +278,14 @@ Relay is a Cargo workspace. The core has no dependency on the interface, so each
 | `relay-core` | Ties the above together. No interface code. |
 | `relay-theme`, `relay-ui` | Colors and sizes; interface controls. |
 | `apps/desktop` | The application window. |
+
+To build the Windows installer (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
+```
+
+It writes `target\installer\relay-setup-<version>.exe` and a `.sha256` file next to it.
 
 Useful while working on the interface:
 

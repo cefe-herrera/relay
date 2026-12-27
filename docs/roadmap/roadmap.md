@@ -23,4 +23,4 @@ themes, session restore.
 | Find and replace across requests | Global search is read-only. |
 | Variable highlighting in single-line inputs | The URL bar autocompletes variables but does not color them. |
 | Linux and macOS | Should build; untested. |
-| Installer, code signing, auto-update | The deliverable is a bare executable. |
+| Code signing, auto-update | There is an unsigned Windows installer (`scripts/build-installer.ps1`). |
