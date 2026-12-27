@@ -10,7 +10,7 @@ No Electron. No WebView. No account. No telemetry.
 
 Relay is written in Rust. The interface is drawn on the GPU with [GPUI](https://www.gpui.rs), the toolkit behind the Zed editor. Requests go through `reqwest` over `rustls`.
 
-> **Status: early (0.1).** Relay is developed and tested on Windows 11. It sends real requests and saves real files, but it is young: see [What is not built yet](#what-is-not-built-yet) before relying on it.
+> **Status: 1.0.0, the first release.** Relay is developed and tested on Windows 11. It sends real requests and saves real files, but it is young: see [What is not built yet](#what-is-not-built-yet) before relying on it.
 
 ## Contents
 
