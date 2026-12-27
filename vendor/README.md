@@ -28,3 +28,4 @@ reapply the two changes above.
 | `fonts/Geist.ttf` | Geist, the interface font | SIL OFL 1.1 (`fonts/OFL.txt`) |
 | `fonts/JetBrainsMono-*.ttf` | JetBrains Mono, the code font | SIL OFL 1.1 (`fonts/OFL-JetBrainsMono.txt`) |
 | `icons/*.svg` | Lucide icons | ISC (`icons/LICENSE-lucide.txt`) |
+| `app-icon/relay.*` | The Relay icon, drawn for this project (`make.py` regenerates the PNG and ICO) | Apache-2.0, with the project |

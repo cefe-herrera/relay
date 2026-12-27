@@ -1,3 +1,5 @@
+<img src="assets/app-icon/relay.png" alt="" width="72" align="right">
+
 # Relay
 
 **A native API client for developers.** Fast, local-first, keyboard-driven, and built so your requests live in Git next to your code.
